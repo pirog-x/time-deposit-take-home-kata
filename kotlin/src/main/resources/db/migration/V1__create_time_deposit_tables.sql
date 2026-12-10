@@ -2,7 +2,8 @@
 create table time_deposits (
     id integer primary key,
     plan_type varchar(50) not null,
-    days integer not null,
+    opened_date date not null,
+    last_interest_applied_date date,
     balance numeric(19, 2) not null
 );
 
