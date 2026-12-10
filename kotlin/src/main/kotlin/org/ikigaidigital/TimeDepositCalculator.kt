@@ -1,31 +1,29 @@
 package org.ikigaidigital
 
+import org.ikigaidigital.domain.interest.BasicInterest
+import org.ikigaidigital.domain.interest.Interest
+import org.ikigaidigital.domain.interest.PremiumInterest
+import org.ikigaidigital.domain.interest.StudentInterest
+import org.ikigaidigital.domain.model.PlanType
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 
-class TimeDepositCalculator {
+// Keep this class in its original package because external consumers may depend on its fully qualified name.
+class TimeDepositCalculator(
+    interestStrategies: List<Interest> = listOf(BasicInterest(), StudentInterest(), PremiumInterest()),
+) {
+    private val interestByPlan = interestStrategies.associateBy { it.planType }
+
     fun updateBalance(xs: List<TimeDeposit>, asOfDate: LocalDate) {
-        for (i in xs.indices) {
-            var interest = 0.0
-            val age = ChronoUnit.DAYS.between(xs[i].openedDate, asOfDate)
-            if (age > 30) {
-                if (xs[i].planType == "student") {
-                    if (age < 366) {
-                        interest += xs[i].balance * 0.03 / 12
-                    }
-                } else if (xs[i].planType == "premium") {
-                    if (age > 45) {
-                        interest += xs[i].balance * 0.05 / 12
-                    }
-                } else if (xs[i].planType == "basic") {
-                    interest += xs[i].balance * 0.01 / 12
-                }
-            }
-            val a2d = BigDecimal(interest).setScale(2, RoundingMode.HALF_UP)
-            xs[i].balance += a2d.toDouble()
-            if (interest > 0) xs[i].lastInterestAppliedDate = asOfDate
+        for (deposit in xs) {
+            val strategy = interestByPlan[PlanType.fromValue(deposit.planType)]
+            val interest = strategy?.monthlyInterest(deposit, asOfDate) ?: 0.0
+
+            val roundedInterest = BigDecimal(interest).setScale(2, RoundingMode.HALF_UP)
+            deposit.balance += roundedInterest.toDouble()
+
+            if (interest > 0) deposit.lastInterestAppliedDate = asOfDate
         }
     }
 }
