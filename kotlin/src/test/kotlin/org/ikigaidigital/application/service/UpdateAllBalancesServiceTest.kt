@@ -46,7 +46,9 @@ class UpdateAllBalancesServiceTest {
         assertThat(repository.savedDeposits).isNotNull().isEmpty()
     }
 
-    private class RecordingTimeDepositRepository(private val deposits: List<TimeDeposit>) : TimeDepositRepository {
+    private class RecordingTimeDepositRepository(
+        private val deposits: List<TimeDeposit>,
+    ) : TimeDepositRepository {
         var savedDeposits: List<TimeDeposit>? = null
 
         override fun findAll(): List<TimeDeposit> = deposits

@@ -52,7 +52,9 @@ class GetAllTimeDepositsServiceTest {
         assertThat(result).isEmpty()
     }
 
-    private class StubTimeDepositRepository(private val storedDeposits: List<TimeDeposit>) : TimeDepositRepository {
+    private class StubTimeDepositRepository(
+        private val storedDeposits: List<TimeDeposit>,
+    ) : TimeDepositRepository {
         var savedDeposits: List<TimeDeposit>? = null
 
         override fun findAll(): List<TimeDeposit> = storedDeposits
@@ -62,7 +64,9 @@ class GetAllTimeDepositsServiceTest {
         }
     }
 
-    private class StubWithdrawalRepository(private val storedWithdrawals: List<Withdrawal>) : WithdrawalRepository {
+    private class StubWithdrawalRepository(
+        private val storedWithdrawals: List<Withdrawal>,
+    ) : WithdrawalRepository {
         override fun findAll(): List<Withdrawal> = storedWithdrawals
     }
 }

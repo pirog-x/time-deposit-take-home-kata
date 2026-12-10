@@ -1,6 +1,8 @@
 package org.ikigaidigital.domain.model
 
-enum class PlanType(val value: String) {
+enum class PlanType(
+    val value: String,
+) {
     STUDENT("student"),
     PREMIUM("premium"),
     BASIC("basic"),

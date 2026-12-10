@@ -19,5 +19,6 @@ class TimeDepositController(
         return ResponseEntity.noContent().build()
     }
 
-    override fun getAllTimeDeposits(): ResponseEntity<List<TimeDepositDto>> = ResponseEntity.ok(getAllTimeDepositsUseCase.getAllTimeDeposits().map { overview -> overview.toDto() })
+    override fun getAllTimeDeposits(): ResponseEntity<List<TimeDepositDto>> = ResponseEntity
+        .ok(getAllTimeDepositsUseCase.getAllTimeDeposits().map { overview -> overview.toDto() })
 }

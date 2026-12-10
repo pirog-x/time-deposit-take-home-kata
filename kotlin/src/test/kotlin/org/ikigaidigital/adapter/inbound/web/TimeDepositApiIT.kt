@@ -184,7 +184,13 @@ class TimeDepositApiIT {
                 withdrawals = listOf(WithdrawalDto(7, BigDecimal("10.00"), LocalDate.of(2026, 2, 1))),
             ),
         )
-        assertThat(jsonMapper.readTree(response.body()).path(0).path("lastInterestAppliedDate").isNull).isTrue()
+        assertThat(
+            jsonMapper
+                .readTree(response.body())
+                .path(0)
+                .path("lastInterestAppliedDate")
+                .isNull,
+        ).isTrue()
     }
 
     @Test
@@ -230,11 +236,14 @@ class TimeDepositApiIT {
         )
     }
 
-    private fun readDeposits(response: HttpResponse<String>): List<TimeDepositDto> = jsonMapper.readValue(response.body(), Array<TimeDepositDto>::class.java).toList()
+    private fun readDeposits(response: HttpResponse<String>): List<TimeDepositDto> = jsonMapper
+        .readValue(response.body(), Array<TimeDepositDto>::class.java)
+        .toList()
 
     private fun get(path: String): HttpResponse<String> {
         val port = environment.getRequiredProperty("local.server.port", Int::class.java)
-        val request = HttpRequest.newBuilder()
+        val request = HttpRequest
+            .newBuilder()
             .uri(URI.create("http://localhost:$port$path"))
             .timeout(Duration.ofSeconds(10))
             .GET()
@@ -253,7 +262,8 @@ class TimeDepositApiIT {
 
     private fun postBalances(query: String = ""): HttpResponse<String> {
         val port = environment.getRequiredProperty("local.server.port", Int::class.java)
-        val request = HttpRequest.newBuilder()
+        val request = HttpRequest
+            .newBuilder()
             .uri(URI.create("http://localhost:$port/time-deposits/balances$query"))
             .timeout(Duration.ofSeconds(10))
             .POST(HttpRequest.BodyPublishers.noBody())
