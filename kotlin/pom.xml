@@ -66,6 +66,8 @@
                             <inputSpec>${project.basedir}/src/main/resources/static/openapi.yaml</inputSpec>
                             <generatorName>kotlin-spring</generatorName>
                             <apiPackage>org.ikigaidigital.adapter.inbound.web.api</apiPackage>
+                            <modelPackage>org.ikigaidigital.adapter.inbound.web.api.model</modelPackage>
+                            <modelNameSuffix>Dto</modelNameSuffix>
                             <generateSupportingFiles>false</generateSupportingFiles>
                             <generateApiTests>false</generateApiTests>
                             <generateModelTests>false</generateModelTests>
@@ -146,6 +148,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.module</groupId>
+            <artifactId>jackson-module-kotlin</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springdoc</groupId>
