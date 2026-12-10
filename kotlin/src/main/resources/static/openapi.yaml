@@ -1,0 +1,36 @@
+openapi: 3.0.3
+info:
+  title: XA Bank Time Deposit API
+  description: |
+    Contract-first API for XA Bank time deposits.
+    This file is the source of truth: the server interface is generated from it at build time.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: TimeDeposits
+    description: Time deposits and their balances
+paths:
+  /time-deposits/balances:
+    post:
+      tags: [TimeDeposits]
+      operationId: updateAllBalances
+      summary: Update all deposit balances
+      description: |
+        Credits monthly interest at one twelfth of the annual rate: basic 1%, student 3%, premium 5%.
+        Interest starts after day 30; student plans stop at day 366, while premium plans start after day 45.
+        Processes all deposits without a request body; withdrawals do not affect interest.
+        Uses POST because repeated calls apply interest again, including calls for the same date.
+        Persists the new balances and records the calculation date when positive interest is earned.
+      parameters:
+        - name: asOfDate
+          in: query
+          required: false
+          description: Calculation date. Defaults to today.
+          schema:
+            type: string
+            format: date
+          example: '2026-12-10'
+      responses:
+        '204':
+          description: Balances and interest application dates updated
