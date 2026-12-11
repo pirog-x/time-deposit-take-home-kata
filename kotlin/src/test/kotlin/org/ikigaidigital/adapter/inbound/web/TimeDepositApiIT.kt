@@ -127,6 +127,19 @@ class TimeDepositApiIT {
     }
 
     @Test
+    fun `GET reports application health through Actuator`() {
+        // Arrange
+        val healthPath = "/actuator/health"
+
+        // Act
+        val response = get(healthPath)
+
+        // Assert
+        assertThat(response.statusCode()).isEqualTo(200)
+        assertThat(jsonMapper.readTree(response.body()).path("status").asString()).isEqualTo("UP")
+    }
+
+    @Test
     fun `GET returns deposits and their withdrawals in a consistent order`() {
         // Arrange
         jdbc.update(

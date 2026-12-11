@@ -24,6 +24,17 @@ schema and seeds sample data on first startup; Hibernate validates the schema.
 Stop the application with `Ctrl+C` and the database with `docker compose down`.
 The database volume is retained.
 
+## Health check
+
+Spring Boot Actuator reports service health, including the PostgreSQL connection.
+
+```sh
+curl -i http://localhost:8080/actuator/health
+```
+
+A healthy service returns `200 OK` with `{"status":"UP"}`. The health check is
+an operational endpoint and does not count toward the two business endpoints.
+
 ## API
 
 | Method | Path | Result |
