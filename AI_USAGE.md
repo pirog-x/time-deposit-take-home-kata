@@ -85,9 +85,8 @@ startup was also checked separately against PostgreSQL started with Docker Compo
 
 ## Cost and usage
 
-Cost was not tracked separately for this exercise. The agent did not have access
-to account billing, subscription charges, project-specific API spend, or token
-totals, so no numerical cost or token estimate is claimed.
+I used Codex through my ChatGPT Pro subscription. I did not track the cost
+attributable to this exercise or the number of tokens used.
 
 ## Continuing the workflow
 
