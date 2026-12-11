@@ -14,6 +14,7 @@ scope, directed architectural decisions, and reviewed the changes.
 | GPT-6 model family | Model behind the Codex session; the exact variant and reasoning settings were not recorded. |
 | Maven and ktlint | Build verification and consistent Kotlin formatting. |
 | Docker and PostgreSQL Testcontainers | Local database startup and isolated persistence/HTTP integration tests. |
+| PostgreSQL MCP server | Added to the Codex setup so the agent can query and inspect the local PostgreSQL database. |
 | OpenAPI Generator and Swagger UI | Generate the API interface and DTOs from the maintained contract and expose interactive documentation. |
 
 The project instructions for future Codex work are in [AGENTS.md](AGENTS.md).
